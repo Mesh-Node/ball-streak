@@ -1,0 +1,16 @@
+{
+  "method": "Same 40 frames as vlm_grades.json (graded_frames.json, seed 20261230). ball_streak.py at threshold 0.15, all 5,400 frames read. Graded by eye on zoom crops. on = green circle overlaps the game ball.",
+  "threshold_0.50": {"marks": [115, 2550, 3060, 3945], "on": [115, 2550, 3060, 3945], "off": []},
+  "threshold_0.15": {
+    "marks": [115, 1055, 1070, 1085, 1960, 2310, 2550, 2595, 2695, 2935, 3060, 3945, 4680],
+    "on": [115, 1070, 1085, 1960, 2310, 2550, 2695, 2935, 3060, 3945],
+    "off": {"1055": "referee head", "2595": "player head, one frame", "4680": "ball on the rack during a timeout"}
+  },
+  "threshold_0.15_with_streak_rule": {
+    "rule": "a run of consecutive hits is kept only if it lasts >= 5 frames and moves >= 25 px",
+    "kept": [115, 1085, 1960, 2310, 2550, 2935, 3060, 3945],
+    "on": 8, "off": 0
+  },
+  "tiled_4_crops_threshold_0.30": {"marks": 13, "on": 8, "note": "4x slower (28 fps vs 104 fps), no gain; rejected"},
+  "ball_in_play_in_sample": 35
+}

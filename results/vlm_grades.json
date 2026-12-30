@@ -1,0 +1,7 @@
+{
+  "method": "40 frames drawn with seed 20261230 from the 1080 sampled frames. Graded by eye on out/check/sheet_00..09.jpg. on = circle overlaps the game ball. off = mark not on the game ball. none = model said no ball.",
+  "dead_ball_frames_no_game_ball": [4510, 4680, 4790, 4820, 5145],
+  "local": {"on": [], "off": [115, 500, 1085, 1985, 2190, 2935, 3060, 3600, 3660, 3665, 3670, 3945, 4170, 5250], "none_correct": [4510, 4680, 4790, 4820, 5145], "none_while_ball_in_play_count": 21},
+  "grok": {"on": [835, 3600, 3660, 3665, 3670], "on_note": "all five are a ball held still: free-throw shooter, then referee holding it", "off_count": 35, "none": []},
+  "totals": {"local_on": 0, "local_marks": 14, "local_none": 26, "grok_on": 5, "grok_marks": 40, "grok_none": 0}
+}

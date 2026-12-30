@@ -1,0 +1,45 @@
+{
+ "local": {
+  "backend": "local",
+  "frames_sampled": 1080,
+  "answers_parsed": 1080,
+  "ball_said_visible": 401,
+  "kept_after_windows": 358,
+  "windows": 60,
+  "latency_median_s": 0.656,
+  "latency_p95_s": 0.725,
+  "latency_sum_s": 722.6,
+  "prompt_tokens": 934200,
+  "completion_tokens": 12896,
+  "cost_usd": 0.0,
+  "errors": 0,
+  "wall_s": 725.8,
+  "workers": 1
+ },
+ "grok": {
+  "backend": "grok",
+  "frames_sampled": 1080,
+  "answers_parsed": 1080,
+  "ball_said_visible": 1051,
+  "kept_after_windows": 1001,
+  "windows": 60,
+  "latency_median_s": 0.626,
+  "latency_p95_s": 0.806,
+  "latency_sum_s": 713.9,
+  "prompt_tokens": 1319760,
+  "completion_tokens": 22220,
+  "cost_usd": 1.5559,
+  "errors": 0,
+  "wall_s": 89.55,
+  "workers": 8
+ },
+ "wasb": {
+  "frames": 5400,
+  "hits": 1838,
+  "device": "mps",
+  "wall_s": 51.7,
+  "model_s": 34.5,
+  "fps_end_to_end": 104.4,
+  "threshold": 0.15
+ }
+}
