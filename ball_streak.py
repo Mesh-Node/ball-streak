@@ -14,9 +14,21 @@ import json, os, subprocess, sys, time
 import cv2, numpy as np, torch, yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "third_party", "WASB-SBDT", "src"))
-from models.hrnet import HRNet                      # noqa: E402
-from utils.image import get_affine_transform, affine_transform   # noqa: E402
+WASB_SRC = os.path.join(HERE, "third_party", "WASB-SBDT", "src")
+
+
+def _load(name, rel):
+    """Load one WASB source file by path, skipping its package __init__ (which pulls pandas, hydra and more)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, os.path.join(WASB_SRC, rel))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+HRNet = _load("wasb_hrnet", "models/hrnet.py").HRNet
+_img = _load("wasb_image", "utils/image.py")
+get_affine_transform, affine_transform = _img.get_affine_transform, _img.affine_transform
 
 CLIP = None
 WEIGHT = os.path.join(HERE, "weights", "wasb_basketball_best.pth.tar")
@@ -30,7 +42,7 @@ STD = np.array([0.229, 0.224, 0.225], np.float32)
 
 
 def build():
-    cfg = yaml.safe_load(open(os.path.join(HERE, "third_party", "WASB-SBDT", "src", "configs", "model", "wasb.yaml")))
+    cfg = yaml.safe_load(open(os.path.join(WASB_SRC, "configs", "model", "wasb.yaml")))
     cfg.pop("defaults", None)
     from omegaconf import OmegaConf
     model = HRNet(OmegaConf.create(cfg))
